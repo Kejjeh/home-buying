@@ -1,0 +1,9 @@
+# Built output holds real personal figures; rebuild it instead of committing it
+index.html
+summary.json
+src/_ref.json
+__pycache__/
+*.pyc
+# Superseded drafts
+src/*_old.*
+src/template.html

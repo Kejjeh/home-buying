@@ -1,0 +1,188 @@
+
+<header style="display:flex;flex-direction:column;gap:8px">
+  <a class="home" href="https://claude.ai/artifact/WSxNdGTdCH3JMt8m3Biqs6">My money home</a>
+  <h1>Home buying</h1>
+  <p class="sub">Your plan to buy a house: the fund and its countdown, a checker for any listing, the cities compared, and the programs that can help. Pay, spending and the retirement target come from the retirement model; net worth is the dashboard's line for <span id="asof"></span>; prices and the mortgage rate were read on December 13, 2026.</p>
+</header>
+<nav class="tabs" id="tabs" aria-label="Tools">
+  <a href="#fund">House fund</a><a href="#checker">Listing checker</a><a href="#cities">Cities and scenarios</a><a href="#programs">Programs</a><a href="#report">Report</a>
+</nav>
+<div class="savebar" id="savebar" hidden><span id="savemsg">You have changes that are not saved yet.</span><button id="save" type="button">Save</button></div>
+
+<div class="view" id="v-fund">
+<section class="answer" id="answer"></section>
+<section>
+  <h2>House fund</h2>
+  <p class="sub">Set the house you are aiming at and what you put aside each month. Add a line whenever you check the balance of the account that holds the fund.</p>
+  <div class="grid">
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+    <div class="card">
+      <div class="fields">
+        <label class="wide" for="f_place">Where<select id="f_place"></select></label>
+        <label for="f_price">House price, $<input id="f_price" type="number" step="1000" min="0"></label>
+        <label for="f_down">Down payment, %<input id="f_down" type="number" step="1" min="3" max="100"></label>
+        <label for="f_close">Closing costs, %<input id="f_close" type="number" step="0.1" min="0"></label>
+        <label for="f_reserve">Months of costs kept back<input id="f_reserve" type="number" step="1" min="0"></label>
+        <label for="f_help">Help from a program, $<input id="f_help" type="number" step="500" min="0"></label>
+        <label for="f_monthly">You put aside a month, $<input id="f_monthly" type="number" step="50" min="0"></label>
+        <label for="f_apy">The account pays, % a year<input id="f_apy" type="number" step="0.05" min="0"></label>
+        <label for="f_by">Buy by (optional)<input id="f_by" type="month"></label>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Balance readings</h3>
+      <div class="fields">
+        <label for="l_date">Date<input id="l_date" type="date"></label>
+        <label for="l_amt">Fund balance, $<input id="l_amt" type="number" step="50" min="0"></label>
+        <label class="wide" for="l_note">Note (optional)<input id="l_note" type="text" maxlength="80"></label>
+      </div>
+      <div><button id="l_add" type="button">Add reading</button></div>
+      <div class="tablewrap"><table id="log"></table></div>
+    </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="kpis" id="f_kpis"></div>
+      <div class="card"><div class="meter" id="f_meter"></div><p class="note" id="f_meternote"></p></div>
+      <div class="tablewrap"><table id="f_break"></table></div>
+      <div class="tablewrap"><table id="f_split"></table></div>
+      <p class="note" id="f_note"></p>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="view" id="v-checker">
+<section>
+  <h2>Listing checker</h2>
+  <p class="sub">Type in a house you are looking at. You get the monthly payment, the two ratios a lender looks at, the cash to close and the age it lets you stop working. Save it to compare with others.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="fields">
+        <label class="wide" for="c_label">Address or name<input id="c_label" type="text" maxlength="80"></label>
+        <label for="c_place">City<select id="c_place"></select></label>
+        <label for="c_year">Buy in<select id="c_year"></select></label>
+        <label for="c_price">Price, $<input id="c_price" type="number" step="1000" min="0"></label>
+        <label for="c_down">Down payment, %<input id="c_down" type="number" step="1" min="3" max="100"></label>
+        <label for="c_rate">Mortgage rate, %<input id="c_rate" type="number" step="0.01" min="0"></label>
+        <label for="c_tax">Property tax, $ a year<input id="c_tax" type="number" step="50" min="0"></label>
+        <label for="c_ins">Insurance, $ a year<input id="c_ins" type="number" step="50" min="0"></label>
+        <label for="c_hoa">Association fee, $ a month<input id="c_hoa" type="number" step="10" min="0"></label>
+        <label for="c_help">Help from a program, $<input id="c_help" type="number" step="500" min="0"></label>
+        <label for="c_debt">Other debt payments, $ a month<input id="c_debt" type="number" step="5" min="0"></label>
+      </div>
+      <p class="note">Leave tax and insurance empty to use the city's usual rates. Other debt starts at your student loan payment.</p>
+      <div class="rowb"><button id="c_save" type="button">Save this listing</button><button id="c_clear" type="button">Clear</button></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="kpis" id="c_kpis"></div>
+      <div class="tablewrap"><table id="c_costs"></table></div>
+      <p class="note" id="c_note"></p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>Saved listings</h2>
+  <div class="tablewrap"><table id="c_list"></table></div>
+</section>
+<section>
+  <h2>What each price does</h2>
+  <p class="sub">The same city and assumptions as the checker above, at other prices.</p>
+  <div class="tablewrap"><table id="c_ladder"></table></div>
+</section>
+</div>
+
+<div class="view" id="v-cities">
+<section>
+  <h2>Try a scenario</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="fields">
+        <label class="wide" for="place">Place<select id="place"></select></label>
+        <label for="mode">What you do<select id="mode">
+          <option value="buy">Buy while working</option><option value="rent">Rent alone</option>
+          <option value="buyfi">Stay put, buy with cash when you stop</option><option value="family">Stay in the shared place (the plan)</option></select></label>
+        <label for="year">From<select id="year"></select></label>
+        <label for="price">Price today, $<input id="price" type="number" step="1000" min="0"></label>
+        <label for="down">Down payment, %<input id="down" type="number" step="1" min="3" max="100"></label>
+        <label for="rate">Mortgage rate, %<input id="rate" type="number" step="0.01" min="0"></label>
+        <label for="monthly">Maintenance or charges, $ a month<input id="monthly" type="number" step="10" min="0"></label>
+        <label for="rent">Rent alone there, $ a month<input id="rent" type="number" step="10" min="0"></label>
+        <label for="help">Down payment grant, $<input id="help" type="number" step="1000" min="0"></label>
+      </div>
+      <details><summary>More assumptions</summary>
+        <div class="fields" style="margin-top:10px">
+          <label for="taxrate">Property tax, % of value<input id="taxrate" type="number" step="0.05" min="0"></label>
+          <label for="ins">Insurance, % of value<input id="ins" type="number" step="0.05" min="0"></label>
+          <label for="upkeep">Upkeep, % of value<input id="upkeep" type="number" step="0.1" min="0"></label>
+          <label for="close">Closing costs, % of price<input id="close" type="number" step="0.5" min="0"></label>
+          <label for="util">Utilities, $ a month<input id="util" type="number" step="10" min="0"></label>
+          <label for="car">Car, $ a year<input id="car" type="number" step="500" min="0"></label>
+          <label for="reserve">Months of costs kept after closing<input id="reserve" type="number" step="1" min="0"></label>
+          <label for="locked">Retirement savings left untouched, $ a year<input id="locked" type="number" step="500" min="0"></label>
+          <label for="appr">Home prices above inflation, % a year<input id="appr" type="number" step="0.1"></label>
+          <label for="infl">Inflation, % a year<input id="infl" type="number" step="0.1" min="0"></label>
+          <label class="check" for="conv"><input id="conv" type="checkbox"><span>Outside New York, New York still taxes all my pay. Leave unticked unless Airam turns out to have a New York office you are assigned to.</span></label>
+        </div>
+      </details>
+      <div><button id="reset" type="button">Reset this place</button></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+      <div class="kpis" id="kpis"></div>
+      <div class="tablewrap"><table id="costs"></table></div>
+      <p class="note" id="rnote"></p>
+    </div>
+  </div>
+</section>
+<section>
+  <h2>Every place, three ways</h2>
+  <p class="sub">Each row uses the mortgage rate and the assumptions above, with that place's own price, tax and costs. The bar is the age you stop working if you buy as soon as the cash is there; the line marks the plan. Select a row to load it above.</p>
+  <div class="tablewrap"><table id="all"></table></div>
+  <p class="note">Ages are counted the way the dashboard counts them, with one decimal so small differences show: the plan's "43" is <span id="exact"></span> here. Houses outside New York City include a car, except in the city of Philadelphia. Buying at 10% down outside the city includes mortgage insurance until the loan is under 80% of the price.</p>
+</section>
+<section>
+  <h2>Philadelphia by neighborhood</h2>
+  <p class="sub">Houses for sale now, from Redfin's download of <span id="ph_n"></span> active house and townhouse listings priced $150,000 to $450,000. Small counts, so read them as a guide. The age is what buying at that price gives, with no car.</p>
+  <div class="tablewrap"><table id="hoods"></table></div>
+</section>
+</div>
+
+<div class="view" id="v-programs">
+<section>
+  <h2>Programs for a first-time buyer</h2>
+  <p class="sub" id="p_window"></p>
+  <div class="tablewrap"><table id="progs"></table></div>
+  <p class="note">I applied for nothing and booked nothing. Limits and amounts marked secondary came from lender guides, not the agency, so confirm them with a PHFA-approved lender or counselor. Set the status as you check each one; type the help you expect into the House fund.</p>
+</section>
+</div>
+
+<div class="view" id="v-report">
+<section class="prose">
+  <h2>What the numbers say</h2>
+  <ol id="findings"></ol>
+</section>
+<section class="prose">
+  <h2>What to keep in mind</h2>
+  <ul>
+    <li><strong>The plan assumes you never leave the shared place.</strong> Its $42,000 of retirement spending includes $1,210 a month of rent. Any home of your own costs years against that plan. The fair comparison for buying is renting alone.</li>
+    <li><strong>Bronx co-op figures are asking prices, and the sample is the cheaper half.</strong> I read 48 live listings (studios under $250,000 and one-bedrooms under $300,000). The borough's median co-op sale was $243,500 in the third quarter. Cheap co-ops often have high maintenance, a land lease, or a board that turns down financing, so read each building's rules.</li>
+    <li><strong>Co-op boards set their own bar.</strong> Commonly 20% down, housing costs under about 28% of pay, and a year or two of costs in the bank after closing. The scenarios keep 12 months.</li>
+    <li><strong>Whether New York keeps taxing you after a move depends on Airam's office, not on being allowed to work anywhere.</strong> New York taxes a remote worker in another state on all their pay when they are assigned to a New York office and work from home by choice; a court upheld that again in July 2026. You told me Airam is based in Arizona, so with no New York office New York would tax only the days you physically work in the state, such as the Albany trips, and Pennsylvania credits that. The other-state rows assume this. Ask Airam's payroll to switch your withholding state when you move. <small>[official: 20 NYCRR 132.18, Matter of Zelinsky]</small></li>
+    <li><strong>Philadelphia taxes residents' pay wherever the employer is.</strong> The city's 3.735% wage tax and Pennsylvania's 3.07% are in the figures. With an out-of-state employer you would likely pay the city part yourself each quarter. <small>[official: phila.gov]</small></li>
+    <li><strong>Home equity is not counted toward the target.</strong> The target is savings you can draw on. A paid-off home lowers what you need to spend, which the scenarios do count, and any mortgage left on the day you stop is added to the target.</li>
+    <li><strong>Selling is expensive.</strong> About 6% to 8% of the price in the city with broker and transfer taxes. A home you leave within about five years usually loses to renting; StreetEasy put the citywide break-even at 14.5 years in October.</li>
+    <li><strong>What I could not read.</strong> StreetEasy blocked the Queens, Brooklyn and Manhattan listing pages, so those rows use recorded sale medians and my estimate of the monthly charge. Zillow's files could not be downloaded, so metro rows use its published November table. Rochester's figure is from January.</li>
+  </ul>
+</section>
+<section class="prose">
+  <h2>Tools still worth building</h2>
+  <ul>
+    <li><strong>Own house line on the dashboard.</strong> The fund balance against the cash target, read from the bank pull each morning, so you never type a reading.</li>
+    <li><strong>Price and rate watch.</strong> A monthly check of the mortgage rate and Philadelphia asking prices, speaking up only when the answer here moves by half a year.</li>
+    <li><strong>Neighborhood shortlist.</strong> Commute, transit, safety and price for five Philadelphia neighborhoods, after a weekend visit.</li>
+  </ul>
+</section>
+<section>
+  <h2>Sources</h2>
+  <div class="tablewrap"><table id="sources"></table></div>
+</section>
+</div>
